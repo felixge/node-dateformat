@@ -73,6 +73,21 @@ dateFormat(now, "N");
 // 6
 ```
 
+### Time zone offsets
+
+The `o` and `p` masks display the offset of the local time zone at the given instant. They don't set the time zone. A JavaScript `Date` stores the instant without retaining the original offset.
+
+For example, on a machine set to New York time:
+
+```js
+const instant = new Date("2024-01-01T12:00:00+02:00");
+dateFormat(instant, "HH:MM o p");
+// 05:00 -0500 -05:00
+
+dateFormat(instant, "UTC:HH:MM o p");
+// 10:00 +0000 +00:00
+```
+
 ### Mask options
 
 | Mask             | Description                                                                                                                                                   |
