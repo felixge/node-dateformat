@@ -34,7 +34,7 @@ export default function dateFormat (date, mask, utc, gmt) {
     date = undefined;
   }
 
-  date = date || date === 0 ? date : new Date();
+  date = date || typeof date === "number" ? date : new Date();
 
   if (!(date instanceof Date)) {
     date = new Date(date);
