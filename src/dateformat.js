@@ -138,7 +138,7 @@ export default function dateFormat (date, mask, utc, gmt) {
       ":" +
       pad(Math.floor(Math.abs(o()) % 60), 2),
     S: () =>
-      ["th", "st", "nd", "rd"][
+      i18n.daySuffixes[
         d() % 10 > 3 ? 0 : (((d() % 100) - (d() % 10) != 10) * d()) % 10
       ],
     W: () => W(),
@@ -189,6 +189,7 @@ export let i18n = {
     "Friday",
     "Saturday",
   ],
+  daySuffixes: ["th", "st", "nd", "rd"],
   monthNames: [
     "Jan",
     "Feb",
