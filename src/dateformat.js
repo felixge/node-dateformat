@@ -45,7 +45,7 @@ export default function dateFormat (date, mask, utc, gmt) {
   }
 
   mask = String(
-    masks[mask] || mask || masks["default"]
+    (Object.prototype.hasOwnProperty.call(masks, mask) && masks[mask]) || mask || masks["default"]
   );
 
   // Allow setting the utc/gmt argument via the mask
