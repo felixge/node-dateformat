@@ -1,4 +1,4 @@
-import { strictEqual } from "node:assert";
+import { strictEqual, throws } from "node:assert";
 
 import dateFormat,{ masks } from "../lib/dateformat.js";
 
@@ -46,6 +46,13 @@ function timezoneOffset(date) {
 }
 
 describe("dateformat([now], [mask])", function () {
+  it("should reject an invalid numeric timestamp rather than formatting now", function () {
+    throws(() => dateFormat(Date.parse("not a date"), "isoDate"), {
+      name: "TypeError",
+      message: "Invalid date",
+    });
+  });
+
   Object.keys(masks).forEach(function (key) {
     it("should format `" + key + "` mask", function (done) {
       var now = new Date(2014, 2, 8, 13, 19, 44);
