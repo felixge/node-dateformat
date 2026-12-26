@@ -1,7 +1,18 @@
 import { strictEqual } from "node:assert";
-import dateFormat from "../lib/dateformat.js";
+import dateFormat, { i18n } from "../lib/dateformat.js";
 
 describe("Mask: 'S'", function () {
+  it("should use localized day suffixes", function () {
+    const original = i18n.daySuffixes;
+    try {
+      i18n.daySuffixes = [":e", ":a", ":a", ":e"];
+      strictEqual(dateFormat(new Date(2026, 0, 11), "dS"), "11:e");
+      strictEqual(dateFormat(new Date(2026, 0, 22), "dS"), "22:a");
+    } finally {
+      i18n.daySuffixes = original;
+    }
+  });
+
   it("should format '1984-02-7' as 'th'", function (done) {
     var date = new Date("1984-02-7");
     var d = dateFormat(date, "S");

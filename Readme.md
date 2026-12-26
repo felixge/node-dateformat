@@ -156,6 +156,7 @@ i18n.dayNames = [
   "Saturday",
 ];
 
+i18n.daySuffixes = ["th", "st", "nd", "rd"];
 i18n.monthNames = [
   "Jan",
   "Feb",
